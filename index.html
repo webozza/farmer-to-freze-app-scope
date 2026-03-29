@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Farmer to Fridge — Improvement Scope</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; background: #f5f5f5; color: #1a1a1a; font-size: 13px; line-height: 1.6; }
+
+  .cover {
+    background: linear-gradient(135deg, #34C759 0%, #25A34B 50%, #101828 100%);
+    color: white;
+    padding: 80px 60px;
+    min-height: 220px;
+    page-break-after: always;
+  }
+  .cover h1 { font-size: 36px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px; }
+  .cover h2 { font-size: 18px; font-weight: 400; opacity: 0.8; margin-bottom: 32px; }
+  .cover .meta { font-size: 12px; opacity: 0.6; margin-top: 40px; }
+
+  .page { padding: 48px 60px; max-width: 900px; margin: 0 auto; }
+
+  h2.section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #101828;
+    margin: 40px 0 6px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #18CA74;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  h3.subsection {
+    font-size: 14px;
+    font-weight: 700;
+    color: #18CA74;
+    margin: 24px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .intro-box {
+    background: #fff;
+    border-left: 4px solid #18CA74;
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 20px 0 32px;
+    font-size: 13px;
+    color: #444;
+    line-height: 1.7;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e8e8e8;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    break-inside: avoid;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #101828;
+    margin-bottom: 4px;
+  }
+  .card-desc {
+    font-size: 12.5px;
+    color: #555;
+    line-height: 1.65;
+  }
+  .card-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .label-low { background: #e6f9ee; color: #15803D; }
+  .label-med { background: #fff7e6; color: #b45309; }
+  .label-high { background: #fce8e8; color: #b91c1c; }
+  .label-critical { background: #101828; color: #18CA74; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 28px;
+    font-size: 12px;
+    break-inside: avoid;
+  }
+  thead tr { background: #101828; color: #fff; }
+  thead th { padding: 10px 14px; text-align: left; font-weight: 600; letter-spacing: 0.3px; }
+  tbody tr:nth-child(even) { background: #f9fafb; }
+  tbody td { padding: 9px 14px; border-bottom: 1px solid #eee; color: #333; vertical-align: top; }
+  .green { color: #15803D; font-weight: 700; }
+  .orange { color: #b45309; font-weight: 700; }
+  .red { color: #b91c1c; font-weight: 700; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .badge-green { background: #e6f9ee; color: #15803D; }
+  .badge-orange { background: #fff7e6; color: #b45309; }
+  .badge-red { background: #fce8e8; color: #b91c1c; }
+  .badge-dark { background: #101828; color: #18CA74; }
+
+  .pitch-box {
+    background: linear-gradient(135deg, #f0fdf6, #e6f9ee);
+    border: 1.5px solid #a7f3d0;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 14px;
+    break-inside: avoid;
+  }
+  .pitch-box .pitch-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #101828;
+    margin-bottom: 4px;
+  }
+  .pitch-box .pitch-tagline {
+    font-size: 12.5px;
+    color: #15803D;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  .pitch-box .pitch-body {
+    font-size: 12.5px;
+    color: #333;
+    line-height: 1.7;
+  }
+  .pitch-box .pitch-backend {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: #666;
+    background: rgba(255,255,255,0.7);
+    padding: 8px 12px;
+    border-radius: 8px;
+  }
+  .pitch-box .pitch-backend strong { color: #101828; }
+
+  .ticket-box {
+    background: #fff;
+    border-radius: 12px;
+    border: 1.5px solid #e8e8e8;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+    break-inside: avoid;
+  }
+  .ticket-box .t-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #101828;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ticket-box .t-body {
+    font-size: 12.5px;
+    color: #555;
+    line-height: 1.7;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot-green { background: #18CA74; }
+  .dot-orange { background: #f59e0b; }
+  .dot-red { background: #ef4444; }
+  .dot-gray { background: #9ca3af; }
+
+  .priority-table-wrap { break-inside: avoid; }
+
+  .footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 11px;
+    color: #9ca3af;
+    text-align: center;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { padding: 32px 48px; }
+    .cover { padding: 60px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div style="font-size:12px; opacity:0.6; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:16px;">Confidential — Internal Planning Document</div>
+  <h1>Farmer to Fridge</h1>
+  <h2>Product Improvement & Scaling Scope</h2>
+  <div style="margin-top:24px; display:flex; gap:40px; font-size:13px; opacity:0.85;">
+    <div><div style="font-size:10px; opacity:0.6; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Prepared</div>March 2026</div>
+    <div><div style="font-size:10px; opacity:0.6; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Type</div>Mobile App (iOS / Android)</div>
+    <div><div style="font-size:10px; opacity:0.6; text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;">Framework</div>React Native / Expo</div>
+  </div>
+  <div class="meta">This document outlines inner scope (frontend-only) and outer scope (backend required) improvements, plus a dedicated section on support ticket messaging enhancements.</div>
+</div>
+
+<div class="page">
+
+
+
+  <!-- =============================== -->
+  <!-- SECTION 1: INNER SCOPE          -->
+  <!-- =============================== -->
+  <h2 class="section-title">Section 1 — Inner Scope (Frontend Only)</h2>
+  <p style="color:#666; font-size:12.5px; margin-bottom:20px;">These improvements require zero backend changes and can be shipped immediately. They directly improve user experience, retention, and perceived quality of the app.</p>
+
+  <h3 class="subsection">UX &amp; Navigation</h3>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Reorder Shortcut on Landing Screen</div>
+    <div class="card-desc">Read the user's last order from AsyncStorage and surface a "Order Again" card on the home screen. Saves users navigating back through farms and products for repeat purchases — the most common action for retained users.</div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Recently Viewed Products</div>
+    <div class="card-desc">Cache the last 5–8 product/farm pages the user visited in AsyncStorage. Display as a horizontal scroll row on the landing and search screens. Reduces friction for users who browse before deciding to purchase.</div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Favourites (Local Storage)</div>
+    <div class="card-desc">Add a heart icon to product and farm cards. Store favourited items in AsyncStorage. Show a Favourites tab or section on the landing screen. No backend needed — works entirely offline and persists across sessions.</div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Search History</div>
+    <div class="card-desc">Save the last 5 search terms in AsyncStorage. When the user taps the search bar, show these as quick-tap chips above the keyboard. Speeds up repeated searches for common terms like "grass fed beef" or "free range eggs".</div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Skeleton Loaders on All List Screens</div>
+    <div class="card-desc">Replace all ActivityIndicator spinners with animated shimmer skeletons matching the shape of the content (product cards, farm cards, ticket rows). Significantly improves perceived loading performance — a key factor in early app store ratings.</div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Pull-to-Refresh on Landing, Farms, and Search</div>
+    <div class="card-desc">Currently missing on most listing screens. Users expect to pull down to refresh content — its absence creates the impression that data is stale or the app is broken.</div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Haptic Feedback on Key Actions</div>
+    <div class="card-desc">Add light haptic feedback on add-to-cart, button taps, and swipe actions using expo-haptics. Adds a premium feel consistent with top-tier apps. Zero backend involvement — single line of code per interaction.</div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Cart Item Count Badge on Bottom Nav</div>
+    <div class="card-desc">Show a green badge with the item count on the cart icon in the bottom navigation bar at all times. The cart context already tracks item count — it just needs to be surfaced in the nav. A constant reminder increases checkout conversion.</div>
+  </div>
+
+  <h3 class="subsection">Product &amp; Farm Pages</h3>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Share Button on Products and Farms</div>
+    <div class="card-desc">Using the React Native Share API, let users share a product or farm page via any app (WhatsApp, SMS, email). Deep link opens the app directly to that page. Organic word-of-mouth growth with zero cost.</div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Image Zoom on Product Gallery</div>
+    <div class="card-desc">Allow pinch-to-zoom on product and farm gallery images. Users purchasing premium meat products need to inspect quality visually. This directly supports purchase decisions for high-value items.</div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">"More From This Farm" Section on Product Detail</div>
+    <div class="card-desc">On the product detail page, filter and display 3–4 other products from the same vendor. Data is already available via the vendor ID. Increases average order value by surfacing related products without any backend changes.</div>
+  </div>
+
+  <h3 class="subsection">Cart &amp; Checkout</h3>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Promo Code Input Field (UI Only)</div>
+    <div class="card-desc">Add a promo code input field at checkout. The field can be built immediately — backend validation is a separate step. Having the field visible means the client can launch campaigns the moment the backend is ready, without another app release.</div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Swipe to Remove Cart Items</div>
+    <div class="card-desc">Allow left-swipe on cart items to reveal a delete button, matching the iOS and Android native patterns users are already familiar with. Faster than tapping a button and reduces friction in cart management.</div>
+  </div>
+
+  <h3 class="subsection">Notifications &amp; Alerts</h3>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Local Notification History Screen</div>
+    <div class="card-desc">Intercept received push notifications and save them to AsyncStorage. Show as a list in the alerts screen. Users who miss a notification have no way to find it again — this is a common complaint that leads to support tickets.</div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Delivery Countdown on My Deliveries</div>
+    <div class="card-desc">When a delivery window is known from the BeCool tracking data, show a countdown timer on the order card ("Arriving in 2h 14m"). Creates excitement and reduces "where is my order" support queries.</div>
+  </div>
+
+  <h3 class="subsection">Profile &amp; Settings</h3>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Biometric Login (Face ID / Fingerprint)</div>
+    <div class="card-desc">Use expo-local-authentication to enable Face ID or fingerprint login. Credentials are already stored securely. Users will not need to type their password after the first login, dramatically improving the daily return experience.</div>
+  </div>
+
+  <div class="card">
+    <span class="card-label label-low">Low Effort</span>
+    <div class="card-title">Dark Mode Toggle</div>
+    <div class="card-desc">Store a user preference in AsyncStorage and apply a dark colour palette. High-demand feature across all demographics. Reduces eye strain for users placing orders at night — a common time for grocery planning.</div>
+  </div>
+
+
+   <!-- =============================== -->
+  <!-- SECTION 3: TICKET MESSAGING     -->
+  <!-- =============================== -->
+  <h2 class="section-title" style="margin-top:48px;">Section 3 — Support Ticket Messaging Improvements</h2>
+  <p style="color:#666; font-size:12.5px; margin-bottom:20px;">The existing ticket system supports basic messaging and image attachments. The following improvements transform it from a basic support tool into a professional customer communication platform.</p>
+
+  <h3 class="subsection">Read Receipts &amp; Message Status</h3>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-green"></span> Seen / Unseen Indicator on Messages</div>
+    <div class="t-body">Each message should show whether it has been read by the recipient. For the customer, this means knowing the support team has seen their query. For the support team, this means tracking which tickets have unread customer replies. Display as a small "Seen" label with a timestamp beneath delivered messages, similar to iMessage. Requires a <code>read_at</code> timestamp field on each message record.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-orange"></span> Unread Message Count Badge on Ticket List</div>
+    <div class="t-body">On the My Tickets screen, show a green badge with the count of unread messages next to each ticket row. This is the primary signal that pulls a user back into a ticket thread. Without it, users have no way to know a support agent has responded unless they open every ticket manually. This directly reduces resolution time.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-orange"></span> Ticket List Sorted by Last Activity</div>
+    <div class="t-body">Currently tickets appear to be sorted by creation date. Sort by most recent message activity instead. Tickets with new unread responses should bubble to the top. This is the standard inbox behaviour users expect from any messaging app.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-green"></span> Message Delivery Status (Sending → Sent → Delivered)</div>
+    <div class="t-body">Show a sending indicator while a message is being submitted, a single tick when delivered to the server, and a double tick when seen. This is the WhatsApp/iMessage model that users are completely familiar with and instinctively trust. It also prevents duplicate message sends when a user is on a slow connection.</div>
+  </div>
+
+  <h3 class="subsection">Messaging Experience</h3>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-green"></span> Typing Indicator</div>
+    <div class="t-body">Show a "Support is typing…" animated indicator when a support agent is composing a reply. This is a small detail that has a significant psychological effect — it shows the customer their issue is being actively worked on, reducing anxiety and follow-up messages.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-green"></span> Message Timestamps (Grouped by Day)</div>
+    <div class="t-body">Group messages with a day divider ("Today", "Yesterday", "Monday 24 March") between groups, and show a time stamp on each message. Currently messages may not have clear time context. For dispute resolution or order tracking, exact timestamps on support messages are important.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-orange"></span> Reply to Specific Message (Quote)</div>
+    <div class="t-body">Long-press a message to quote it in a reply. Essential for tickets with long conversation threads where the context of a reply needs to be clear. Prevents confusion in back-and-forth exchanges about multiple issues within the same ticket.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-orange"></span> Message Reactions (Emoji)</div>
+    <div class="t-body">Allow users to react to messages with a thumbs up or checkmark emoji — particularly useful for acknowledging a resolution without sending a full reply message. Reduces noise in ticket threads and signals satisfaction without closing the ticket prematurely.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-green"></span> Multiple Image Attachments Per Message</div>
+    <div class="t-body">Currently the image upload appears to support a single image per message. For delivery issues and product quality complaints, customers need to send multiple photos (packaging damage, product condition, delivery location). Allow up to 4 images per message with a scrollable preview strip before sending.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-green"></span> Image Preview Before Sending</div>
+    <div class="t-body">Before a message with an attached image is sent, show a thumbnail preview with an option to remove the image. Currently there is no confirmation step — if a user accidentally selects the wrong photo, it is sent immediately. A preview step prevents this.</div>
+  </div>
+
+  <h3 class="subsection">Ticket Management</h3>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-red"></span> Push Notification on New Ticket Reply</div>
+    <div class="t-body">When a support agent replies to a ticket, send a push notification to the user immediately: "Support replied to your ticket: Order #1234". The notification should deep-link directly into the ticket thread. This is the most important feature for reducing ticket resolution time — customers respond faster when they are notified instantly.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-orange"></span> Ticket Status Change Notification</div>
+    <div class="t-body">Notify the user when their ticket status changes (e.g. Open → Escalated → Closed). This keeps users informed without them needing to check the app. A "Your ticket has been resolved" notification is also a natural point to prompt a satisfaction rating.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-orange"></span> Satisfaction Rating on Ticket Close</div>
+    <div class="t-body">When a ticket is marked closed, prompt the user with a simple 1–5 star rating and optional comment: "How did we handle your issue?". This data is critical for measuring support quality, identifying problem agents, and demonstrating service standards to the client. Industry standard (Zendesk, Freshdesk) calls this CSAT.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-orange"></span> Reopen Closed Ticket</div>
+    <div class="t-body">Allow users to reopen a closed ticket within 7 days if the issue was not fully resolved. Currently a user would need to lodge a new ticket, losing all previous context. A "Reopen" button on closed tickets reduces duplicate tickets and preserves conversation history for the support team.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-green"></span> Ticket Search and Filter</div>
+    <div class="t-body">On the My Tickets screen, add a search bar to find tickets by order number, ticket title, or keyword. Add filter tabs for status (Open / In Progress / Closed). For power users or businesses who make frequent orders, finding a specific ticket in a long list is currently not possible.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-green"></span> Expected Response Time Display</div>
+    <div class="t-body">On an open ticket, show an estimated response time: "We typically respond within 4 hours during business hours." This is data the client sets once in the backend. It reduces follow-up messages and sets correct expectations, which directly improves satisfaction scores even when response time is slow.</div>
+  </div>
+
+  <div class="ticket-box">
+    <div class="t-title"><span class="dot dot-red"></span> Urgent / High Priority Flag</div>
+    <div class="t-body">Allow users to mark a ticket as urgent (e.g. damaged delivery, missing order, food safety concern). Urgent tickets appear at the top of the support queue with a red flag. This prevents time-sensitive issues — particularly around perishable food delivery — from being lost in a standard queue.</div>
+  </div>
+
+
+  <!-- =============================== -->
+  <!-- SECTION 2: OUTER SCOPE          -->
+  <!-- =============================== -->
+  <h2 class="section-title" style="margin-top:48px;">Section 2 — Outer Scope (Requires Backend)</h2>
+  <p style="color:#666; font-size:12.5px; margin-bottom:20px;">These features require backend development. Each includes a client pitch rationale explaining the business case and expected impact. Present these in priority order to the client.</p>
+
+  <h3 class="subsection">Critical — Fix Existing Gaps</h3>
+
+  <div class="pitch-box">
+    <div class="pitch-title">1. Order History Screen <span class="badge badge-dark">Critical</span></div>
+    <div class="pitch-tagline">"Show me all my past orders."</div>
+    <div class="pitch-body">The current deliveries screen uses mock/placeholder data. Users have no way to view past orders, check what they bought, or reference previous receipts. This is a fundamental expectation of any e-commerce app. Its absence is the most likely cause of support tickets saying "I can't find my order." At scale, this becomes a legal requirement for consumer receipts and returns documentation.</div>
+    <div class="pitch-backend"><strong>Backend needs:</strong> Paginated order history endpoint per user ID, order detail endpoint with line items and status history.</div>
+  </div>
+
+  <h3 class="subsection">High Impact — Pitch First to Client</h3>
+
+  <div class="pitch-box">
+    <div class="pitch-title">2. Subscription Boxes <span class="badge badge-dark">Highest Revenue</span></div>
+    <div class="pitch-tagline">"Send me a lamb box every fortnight — I don't want to think about it."</div>
+    <div class="pitch-body">Users select a farm, a product or box, and a delivery frequency (weekly / fortnightly / monthly). They are automatically charged and the order is automatically dispatched. This is the single highest-revenue feature available to a farm-to-table platform. Farms benefit from predictable demand planning. Users benefit from convenience. Every major competitor — Farmbox, Marley Spoon, Hello Fresh — is built on this model. It converts one-time buyers into recurring revenue.</div>
+    <div class="pitch-backend"><strong>Backend needs:</strong> Subscription table, recurring order scheduler, Stripe recurring payment tokenisation (Stripe already supports this natively), subscription management endpoints (pause, cancel, change frequency).</div>
+  </div>
+
+  <div class="pitch-box">
+    <div class="pitch-title">3. Pre-Order / Harvest Booking <span class="badge badge-dark">Unique to Market</span></div>
+    <div class="pitch-tagline">"Reserve your half lamb now — ready in 3 weeks."</div>
+    <div class="pitch-body">Farms set a future harvest date and available quantity. Users pay a deposit or full price upfront and receive the product when it is ready. This is unique to the farm-to-table market — FoodPanda and Uber Eats cannot do this. It solves the "out of stock" problem entirely, gives farms predictable cash flow before slaughter, and lets users secure premium products before they sell out. Pre-orders for whole and half animals are a strong use case that no mainstream app currently serves well.</div>
+    <div class="pitch-backend"><strong>Backend needs:</strong> Pre-order product type flag, harvest date field on products, deposit payment splitting, fulfilment queue, status notifications when order is fulfilled.</div>
+  </div>
+
+  <div class="pitch-box">
+    <div class="pitch-title">4. Product Reviews (Post-Delivery) <span class="badge badge-orange">High Conversion Impact</span></div>
+    <div class="pitch-tagline">"Rate your grass-fed beef box — 5 stars, amazing marbling."</div>
+    <div class="pitch-body">After delivery is confirmed, send a push notification prompting the user to leave a star rating, optional photo, and text review. Display these on product pages with a verified purchase badge. Research consistently shows that every 0.5-star improvement in average product rating increases purchase conversion rate by 15–25%. Reviews also create user-generated content that improves search discoverability and builds trust for new customers who have never ordered before.</div>
+    <div class="pitch-backend"><strong>Backend needs:</strong> Review submission endpoint, review storage table, product rating aggregation, verified purchase check, review moderation flag.</div>
+  </div>
+
+  <div class="pitch-box">
+    <div class="pitch-title">5. Discount / Promo Codes <span class="badge badge-orange">Marketing Essential</span></div>
+    <div class="pitch-tagline">"Enter FRESH20 for 20% off your first order."</div>
+    <div class="pitch-body">The promo code input field can be built on the frontend immediately (inner scope). Backend validation enables the client to run first-order discounts, influencer codes, seasonal campaigns, and referral rewards. Without this, the marketing team has no activation tool. It is a standard expectation for any e-commerce platform and is consistently one of the top drivers of first-purchase conversion.</div>
+    <div class="pitch-backend"><strong>Backend needs:</strong> Coupon table (code, type, value, expiry, usage limit), validation endpoint at checkout, discount application to order total.</div>
+  </div>
+
+  <div class="pitch-box">
+    <div class="pitch-title">6. Afterpay / Zip Integration <span class="badge badge-orange">AU Market Standard</span></div>
+    <div class="pitch-tagline">"Pay in 4 — no interest, no fees."</div>
+    <div class="pitch-body">Australia has 3.4 million active Afterpay users. Offering buy-now-pay-later typically increases average order value by 20–40% because customers are willing to spend more when payments are split. Stripe already supports Afterpay natively — this is among the lowest-effort backend changes in this list relative to its revenue impact. Users purchasing whole animals or large boxes (high ticket items) are the primary beneficiaries.</div>
+    <div class="pitch-backend"><strong>Backend needs:</strong> Enable Afterpay on Stripe account settings, add Afterpay as a gateway option in the checkout endpoint, handle Stripe webhook confirmation for deferred payments.</div>
+  </div>
+
+  <div class="pitch-box">
+    <div class="pitch-title">7. Flash Sales / Limited Time Offers <span class="badge badge-orange">Drives App Opens</span></div>
+    <div class="pitch-tagline">"Today only — free-range chicken wings, 40% off. 2 hours left."</div>
+    <div class="pitch-body">A farm marks a product as a flash sale with a discounted price and a countdown timer. A push notification is sent to all users in the relevant postcode delivery zone. This creates urgency, moves perishable surplus stock, and is one of the most effective tools for driving daily active users. Users who receive flash sale notifications open the app at a much higher rate than standard marketing messages.</div>
+    <div class="pitch-backend"><strong>Backend needs:</strong> Sale flag and expiry timestamp on products, sale price field, targeted push notification by postcode zone, automatic price revert on expiry.</div>
+  </div>
+
+  <div class="pitch-box">
+    <div class="pitch-title">8. Referral Program <span class="badge badge-green">Self-Funding Growth</span></div>
+    <div class="pitch-tagline">"Give $10, get $10 — share your code with a friend."</div>
+    <div class="pitch-body">Each user receives a unique referral code. When a friend signs up and completes their first order, both users receive store credit. This is a self-funding growth loop — customer acquisition cost is a fixed dollar amount controlled by the client, with no ongoing ad spend. Referral programs typically achieve a 3–5x lower cost per acquisition than paid advertising, and referred customers have a 37% higher retention rate.</div>
+    <div class="pitch-backend"><strong>Backend needs:</strong> Referral code generation per user, attribution tracking on signup and first order, wallet/credit system, credit application at checkout.</div>
+  </div>
+
+  <div class="pitch-box">
+    <div class="pitch-title">9. Wallet / Store Credit Balance <span class="badge badge-green">Retention Foundation</span></div>
+    <div class="pitch-tagline">"Your $10 referral credit is ready to use at checkout."</div>
+    <div class="pitch-body">A credit balance shown on the user profile and applicable at checkout. This is foundational infrastructure for refunds as store credit (instead of cash refunds), referral rewards, and loyalty points. Without a wallet system, every future retention feature requires a separate implementation. Building it once enables all subsequent credit-based features.</div>
+    <div class="pitch-backend"><strong>Backend needs:</strong> Wallet balance field on user account, credit transaction ledger, apply-credit-at-checkout logic, credit history endpoint for profile screen.</div>
+  </div>
+
+  <div class="pitch-box">
+    <div class="pitch-title">10. In-App Chat with Farm <span class="badge badge-green">Trust Builder</span></div>
+    <div class="pitch-tagline">"Message the farmer directly — ask about cut thickness or delivery."</div>
+    <div class="pitch-body">Replace farm-specific support queries with a direct chat thread per order and vendor. Customers purchasing premium whole animals have specific questions about butchering, packaging, and timing. Being able to ask the farmer directly — and receive a response within the app — builds a level of trust that supermarkets and food delivery apps cannot replicate. This is the core differentiator of a farm-to-table model.</div>
+    <div class="pitch-backend"><strong>Backend needs:</strong> Chat message threads per order + vendor, push notification on new message, image support in messages, read receipt tracking.</div>
+  </div>
+
+
+ 
+
+  <!-- =============================== -->
+  <!-- PRIORITY SUMMARY TABLE          -->
+  <!-- =============================== -->
+  <h2 class="section-title" style="margin-top:48px;">Priority Summary</h2>
+
+  <div class="priority-table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Feature</th>
+        <th>Scope</th>
+        <th>Effort</th>
+        <th>Revenue / Retention Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Order History (fix stub)</td><td>Outer</td><td class="orange">Medium</td><td class="red">Critical</td></tr>
+      <tr><td>2</td><td>Push notification on ticket reply</td><td>Outer</td><td class="green">Low</td><td class="red">Critical</td></tr>
+      <tr><td>3</td><td>Unread badge on ticket list</td><td>Outer</td><td class="green">Low</td><td class="red">High</td></tr>
+      <tr><td>4</td><td>Skeleton loaders everywhere</td><td>Inner</td><td class="green">Low</td><td class="orange">High (perceived quality)</td></tr>
+      <tr><td>5</td><td>Promo / discount codes</td><td>Outer</td><td class="orange">Medium</td><td class="red">High</td></tr>
+      <tr><td>6</td><td>Afterpay / Zip</td><td>Outer</td><td class="green">Low–Med</td><td class="red">High (AOV +20–40%)</td></tr>
+      <tr><td>7</td><td>Product reviews post-delivery</td><td>Outer</td><td class="orange">Medium</td><td class="red">High (conversion)</td></tr>
+      <tr><td>8</td><td>Cart badge on bottom nav</td><td>Inner</td><td class="green">Low</td><td class="orange">Medium (checkout rate)</td></tr>
+      <tr><td>9</td><td>Flash sales + push by postcode</td><td>Outer</td><td class="orange">Medium</td><td class="red">High (daily active users)</td></tr>
+      <tr><td>10</td><td>Reorder shortcut on landing</td><td>Inner</td><td class="green">Low</td><td class="orange">Medium (repeat purchase)</td></tr>
+      <tr><td>11</td><td>Seen / unseen on ticket messages</td><td>Outer</td><td class="green">Low</td><td class="orange">Medium (support quality)</td></tr>
+      <tr><td>12</td><td>Biometric login</td><td>Inner</td><td class="green">Low</td><td class="orange">Medium (daily retention)</td></tr>
+      <tr><td>13</td><td>Favourites (local)</td><td>Inner</td><td class="green">Low</td><td class="orange">Medium (engagement)</td></tr>
+      <tr><td>14</td><td>Subscription boxes</td><td>Outer</td><td class="red">High</td><td class="red">Very High (recurring rev)</td></tr>
+      <tr><td>15</td><td>Pre-order / harvest booking</td><td>Outer</td><td class="red">High</td><td class="red">Very High (unique)</td></tr>
+      <tr><td>16</td><td>Referral program</td><td>Outer</td><td class="orange">Medium</td><td class="red">High (growth loop)</td></tr>
+      <tr><td>17</td><td>Wallet / store credit</td><td>Outer</td><td class="orange">Medium</td><td class="orange">Medium (retention base)</td></tr>
+      <tr><td>18</td><td>In-app farm chat</td><td>Outer</td><td class="red">High</td><td class="orange">Medium (trust + diff)</td></tr>
+      <tr><td>19</td><td>Ticket satisfaction rating (CSAT)</td><td>Outer</td><td class="green">Low</td><td class="orange">Medium (support metric)</td></tr>
+      <tr><td>20</td><td>Urgent ticket flag</td><td>Outer</td><td class="green">Low</td><td class="orange">Medium (food safety)</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="footer">
+    Farmer to Fridge — Product Improvement &amp; Scaling Scope &nbsp;|&nbsp; March 2026 &nbsp;|&nbsp; Confidential
+  </div>
+
+</div>
+</body>
+</html>
